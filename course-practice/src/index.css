@@ -1,13 +1,18 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+ @tailwind components;
+ @tailwind utilities;
+
+ .spinner {
+  background:
+    radial-gradient(farthest-side, #e1e1e8 94%, transparent) top/9px 9px no-repeat,
+    conic-gradient(transparent 30%, #d5d5d7);
+
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), black 0);
+  animation: spinCustom 1s linear infinite;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@keyframes spinCustom {
+  100% {
+    transform: rotate(360deg);
+  }
 }
