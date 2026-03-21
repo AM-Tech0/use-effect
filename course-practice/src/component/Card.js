@@ -11,13 +11,15 @@ const Card = (props) => {
         {
             // phle se liked hai
             props.setLiked((prev)=>prev.filter((cid)=>cid!== props.courses.id));
+             toast.warning("Disliked Successfully") 
         }
-        
-        if(read===props.liked){
-            toast.warning("Disliked Successfully") 
-        }
-        else{
-           
+        else {
+            if(props.liked.length===0){
+                props.setLiked([props.courses.id]);
+            }
+            else{
+                props.setLiked((prev)=>[...prev,props.courses.id]);
+            }
             toast.success("Liked Successfully");
         }
         
@@ -27,7 +29,7 @@ const Card = (props) => {
       <div className='relative'>
         <img src={props.courses.image.url} alt=''></img>
           <button className='absolute right-4 top-36 bg-white p-2 rounded-full transition-all duration-300 ease-out ' onClick={likedHandler}>
-        {props.liked?<FcLikePlaceholder className='text-2xl' />:<FcLike className='text-2xl'></FcLike>}
+        {props.liked.includes(props.courses.id)?<FcLike className='text-2xl'></FcLike>:<FcLikePlaceholder className='text-2xl' />}
         
         
       </button>

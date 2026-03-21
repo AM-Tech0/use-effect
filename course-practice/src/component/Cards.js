@@ -5,7 +5,8 @@ const Cards = (props) => {
      const [liked,setLiked]=useState([]);
 
   const getCourses = () => {
-    let allCourses = [];
+    if(props.category==="All"){
+         let allCourses = [];
     // console.log(props.courses);
     Object.values(props.courses).forEach((cate) => {
       if (Array.isArray(cate)) {
@@ -14,8 +15,12 @@ const Cards = (props) => {
         });
       }
     });
-
     return allCourses;
+    }
+    else{
+        return props.courses[props.category];
+    }
+   
   };
 const dataAll=getCourses();
   return (

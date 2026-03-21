@@ -8,6 +8,7 @@ import Spinner from './component/Spinner';
 const App = () => {
   const [course,setCourse]=useState('');
   const [loading,setLoading]=useState(true);
+  const [category, setCategory]=useState(Data[0].title)
   useEffect(()=>{
     const fetchData=async()=>{
       setLoading(true)
@@ -34,14 +35,14 @@ const App = () => {
        </h1>
      </div> */}
     <Nav/>
-    <Filter filter={Data}/>
+    <Filter filter={Data} category={category} setCategory={setCategory}/>
     <div className='flex flex-wrap w-11/12 max-w-[1200px] space-x-4 gap-y-4 mx-auto py-4 justify-center items-center min-h-[50vh]'>
-         {loading?(<Spinner></Spinner>):(<Cards courses={course}/>)} 
+         {loading?(<Spinner></Spinner>):(<Cards courses={course} category={category}/>)} 
     </div>
     </div>
   )
 }
-
+ 
 export default App
 
 
